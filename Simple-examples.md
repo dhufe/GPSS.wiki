@@ -1,19 +1,19 @@
 ## Circular shaped sources 
 
-``` python
-import numpy as np
-from datetime import datetime  
-from GPSS import GPSS
-from GPSSPlot import GPSSPlot
-import os
-import h5py as hd
+Circular shaped sources are very usual for planar transducers and/or speakers and so on. The full example code for booth propagation planes can be found [here](https://github.com/dhufe/GPSS/blob/master/examples/simple/2D_simple_circ_xz.py) (XZ plane) and here (YZ plane).
 
+At first we have to define some properties like the centre frequency $fm$, the speed of sound of our propagation media $c$.  
+
+``` python
 # centre frequency of the pulse source 
 fm =250e3
 c = 343 
 # spatial resolution (should be at least a fifth of the wavelength)
 ds = (c/fm)/5
+```
+The next step is do define our caluclation area and building our two-dimensional computation grid. 
 
+``` python
 X = np.arange ( -20e-3, 20e-3, ds)
 Y = np.arange ( -20e-3, 20e-3, ds)
 Z = np.arange ( 0, 200e-3, ds )
@@ -22,42 +22,32 @@ Z = np.arange ( 0, 200e-3, ds )
 Xmesh, Zmesh = np.meshgrid(X , Z )
 Ymesh = np.zeros ( Xmesh.shape )
 
+# resulting pressure field
 p = np.zeros ( shape=Ymesh.shape, dtype=np.double )
+```
 
-now = datetime.now()
-prefix = 'simdata/' + now.strftime("%Y%m%d-%H%M")
-print ( 'Data ist stored under : %s.' % (prefix) )
+Since we want to build a circular shaped source, we can use the built-in funcion _BuildCircularSource_, which only requires the radius and our defined spatial resolution. The code below defines a radius of 10 mm and weidghts each calclation element.
 
-fileName = prefix + '/SimpleCirc_XZ'
-
-def SaveData ( fileName, Xmesh, Ymesh, Zmesh, pdata ):
-    with hd.File( fileName + '.mat', 'w') as fd:
-        fd.create_dataset('Xmesh', data=Xmesh,compression="gzip", compression_opts=9)
-        fd.create_dataset('Ymesh', data=Ymesh,compression="gzip", compression_opts=9)
-        fd.create_dataset('Zmesh', data=Zmesh,compression="gzip", compression_opts=9)
-        fd.create_dataset('p', data=pdata,compression="gzip", compression_opts=9)
-
-## create path for storing the simulation data (if not exists)
-if (os.path.exists ( prefix ) == False ):
-    os.mkdir ( prefix )
-
-print ( 'Calculating soundfield @ %3.1f kHz\n' % ( fm*1e-3 ) )
+``` python
 # build acoustical source 
 Xs, Ys, Zs = GPSS.BuildCircularSource(ds, 10e-3 )
 # amplitude weighting 
 I0 = 1 / Xs.size 
 # Calculating the resulting two-dimensional complex field
 Is = np.ones ( Xs.shape ) * I0
-# Plot source configurations 
-GPSSPlot.PlottingSourceConfiguration ( Xs, Ys, Zs, Is, fileName = prefix + '/source_config.png' ) 
+```
+
+Every computation element has the same phase dependecy, it's just a field of zeros. 
+
+``` python 
 # Phase shifting of each simulation source is zero
 Phs = np.zeros ( Xs.shape )
+```
+So we are ready to run the calculation.
+
+``` python 
 # run the calculation
 p = GPSS.run_calc_2d(Xs, Ys, Zs, Phs, fm, Xmesh, Ymesh, Zmesh, Is )
-# Plot soundfield 
-GPSSPlot.PlotFieldData( fileName, p, Xmesh, Zmesh)
-# save the data
-SaveData(fileName, Xmesh, Ymesh, Zmesh, p )
 ```
 
 ## Rectangular shaped sources 
