@@ -1,6 +1,6 @@
 ## Circular shaped sources 
 
-Circular shaped sources are very usual for planar transducers and/or speakers and so on. The full example code for booth propagation planes can be found [here](https://github.com/dhufe/GPSS/blob/master/examples/simple/2D_simple_circ_xz.py) (XZ plane) and [here](https://github.com/dhufe/GPSS/blob/master/examples/simple/2D_simple_circ_yz.py) (YZ plane).
+Circular shaped sources are very usual for planar transducers and/or speakers and so on. The full example code for booth propagation planes can be found [here](https://github.com/dhufe/GPSS/blob/master/examples/simple/2D_simple_circ_xz.py) (XZ plane) and [here](https://github.com/dhufe/GPSS/blob/master/examples/simple/2D_simple_circ_yz.py) (YZ plane). Since a circle is symmetrical, the resulting soundfield is also symmetrical and the results for the XZ and YZ plane are identical.
 
 ### Code and explanation of the highlights
 
@@ -13,7 +13,7 @@ c = 343
 # spatial resolution (should be at least a fifth of the wavelength)
 ds = (c/fm)/5
 ```
-The next step is do define our caluclation area and building our two-dimensional computation grid. 
+The next step is to define our caluclation area and building our two-dimensional computation grid. 
 
 ``` python
 X = np.arange ( -20e-3, 20e-3, ds)
