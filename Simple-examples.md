@@ -2,6 +2,8 @@
 
 Circular shaped sources are very usual for planar transducers and/or speakers and so on. The full example code for booth propagation planes can be found [here](https://github.com/dhufe/GPSS/blob/master/examples/simple/2D_simple_circ_xz.py) (XZ plane) and [here](https://github.com/dhufe/GPSS/blob/master/examples/simple/2D_simple_circ_yz.py) (YZ plane).
 
+### Code and explanation of the highlights
+
 At first we have to define some properties like the centre frequency $fm$, the speed of sound of our propagation media $c$.  
 
 ``` python
@@ -50,6 +52,16 @@ So we are ready to run the calculation.
 p = GPSS.run_calc_2d(Xs, Ys, Zs, Phs, fm, Xmesh, Ymesh, Zmesh, Is )
 ```
 
+### Results
+
 ## Rectangular shaped sources 
 
+### Code and explanation of the highlights
+
+### Results
+
 ## Rectangular shaped and spherical curved sources 
+
+### Code and explanation of the highlights
+
+### Results
