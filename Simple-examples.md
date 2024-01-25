@@ -54,6 +54,8 @@ p = GPSS.run_calc_2d(Xs, Ys, Zs, Phs, fm, Xmesh, Ymesh, Zmesh, Is )
 
 ### Results
 
+[[https://github.com/dhufe/GPSS/blob/master/images/exam_circular_shaped_XZ.png|alt='Resulting image']]
+
 ## Rectangular shaped sources 
 
 ### Code and explanation of the highlights
