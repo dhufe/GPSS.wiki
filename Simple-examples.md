@@ -65,3 +65,5 @@ p = GPSS.run_calc_2d(Xs, Ys, Zs, Phs, fm, Xmesh, Ymesh, Zmesh, Is )
 ### Code and explanation of the highlights
 
 ### Results
+
+[[https://github.com/dhufe/GPSS/blob/master/images/exam_circular_shaped_spherical_curved_XZ.png|alt='Resulting image']]
