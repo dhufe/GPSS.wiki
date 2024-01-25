@@ -1,12 +1,12 @@
 ## Circular shaped sources 
 
-Circular shaped sources are very usual for planar transducers and/or speakers and so on. The full example code for booth propagation planes can be found [here](https://github.com/dhufe/GPSS/blob/master/examples/simple/2D_simple_circ_xz.py) (XZ plane) and here (YZ plane).
+Circular shaped sources are very usual for planar transducers and/or speakers and so on. The full example code for booth propagation planes can be found [here](https://github.com/dhufe/GPSS/blob/master/examples/simple/2D_simple_circ_xz.py) (XZ plane) and [here](https://github.com/dhufe/GPSS/blob/master/examples/simple/2D_simple_circ_yz.py) (YZ plane).
 
 At first we have to define some properties like the centre frequency $fm$, the speed of sound of our propagation media $c$.  
 
 ``` python
 # centre frequency of the pulse source 
-fm =250e3
+fm = 250e3
 c = 343 
 # spatial resolution (should be at least a fifth of the wavelength)
 ds = (c/fm)/5
